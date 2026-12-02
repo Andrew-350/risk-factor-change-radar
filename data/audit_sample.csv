@@ -1,0 +1,21 @@
+edit_id,bucket,expected_prior_id,expected_relation,review_note
+tra-24-1463,high_similarity,tra-23-1150,matched,Financial disruption begins at the corresponding heading and normalized token sequences agree.
+tra-24-1502,high_similarity,tra-23-1200,matched,Policyholder and intermediary credit factor begins at its own heading and tokens agree.
+tra-24-1513,high_similarity,tra-23-1213,matched,Claims-paying rating factor starts before the shared ratings discussion and tokens agree.
+all-24-1972,high_similarity,all-23-2049,matched,Misconduct disclosure starts after the tax material and runs to section end with identical tokens.
+all-24-1390,high_similarity,all-23-1483,matched,Financial strength ratings retain their factor and common downgrade mechanisms.
+all-24-1466,hard_match,all-23-1541,split_from,The prior technology factor turns from auto demand to operational deployment at line 1552.
+all-24-1747,hard_match,all-23-1817,split_continuation,Security controls retain the old opening while the closing paragraphs move into distinct factors.
+all-24-1251,hard_match,all-23-1965,moved,Rate approval retains its heading and core rate and loss-sharing mechanisms in a different category.
+all-24-1914,hard_match,all-23-1997,matched,Regulatory reform is a distinct repeated heading with identical text. Rule out a merger with general regulation.
+all-24-1865,hard_match,all-23-1927,matched,International business is an expanded body paragraph within general regulation.
+all-24-1455,addition_removal_candidate,all-23-1541,split_continuation,The old heading and its initial auto-demand discussion survive as a shorter factor.
+all-24-1790,addition_removal_candidate,all-23-1817,split_from,Prior lines 1876–1886 already describe continuity and external provider failure.
+all-24-1844,addition_removal_candidate,all-23-1817,split_from,Prior lines 1862–1869 already describe privacy regulations and enforcement.
+all-24-1856,addition_removal_candidate,all-23-1817,split_from,Prior lines 1870–1875 already describe operational risk management inside the cyber factor.
+tra-24-1438,addition_removal_candidate,tra-23-1122,matched,The factor persists. It drops the disparate-impact bullet locally and names additional claim examples.
+all-24-1231,low_value,all-23-1360,matched,A possessive changes without changing the catastrophe-model limitation.
+all-24-1382,low_value,all-23-1475,matched,Drops a possessive in the subsidiary capital discussion.
+all-24-1724,low_value,all-23-1785,matched,Substitutes an article for a possessive in the existing financing discussion.
+tra-24-1591,low_value,tra-23-1313,matched,Recent periods becomes recent years.
+tra-24-1633,low_value,tra-23-1367,matched,Final conjunction changes to and/or without a new consequence.

@@ -1,0 +1,21 @@
+factor_id,observed_start,preceding_context,verdict
+tra-23-1041,1041,Insurance-related category heading,correct
+tra-23-1122,1122,Mass tort reserve discussion ends,correct
+tra-23-1150,1150,Financial and credit category heading,correct
+tra-23-1254,1254,Prior competition discussion ends,correct
+tra-23-1367,1367,Regulation discussion and cross-reference end,correct
+tra-24-1379,1379,Insurance-related category heading then level-three heading,correct
+tra-24-1438,1438,Mass tort reserves end before bold heading,correct
+tra-24-1463,1463,Financial and credit category heading then bold factor,correct
+tra-24-1548,1548,Page number then bold distribution heading,correct
+tra-24-1633,1633,Regulation cross-reference ends before bold heading,correct
+all-23-1279,1279,Insurance and financial services category heading,correct
+all-23-1541,1541,Previous factor ends with preferred distribution channels,correct
+all-23-1817,1817,Pandemic discussion ends with 2024 outlook,correct
+all-23-1905,1905,Climate factor ends with effect on the business,correct
+all-23-1997,1997,Prior rate regulation and loss-sharing discussion concludes,correct
+all-24-1150,1150,Insurance and financial services category heading,correct
+all-24-1455,1455,Previous factor ends with preferred distribution channels,correct
+all-24-1466,1466,Auto demand discussion ends,correct
+all-24-1822,1822,Climate factor concludes before ESG heading,correct
+all-24-1844,1844,ESG scrutiny paragraph ends before privacy heading,correct
