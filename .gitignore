@@ -1,4 +1,5 @@
 __pycache__/
 outputs/
 data/raw/
+data/seed_*.csv
 .publish-*/

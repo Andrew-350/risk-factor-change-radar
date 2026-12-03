@@ -1,48 +1,55 @@
 # Risk Factor Change Radar
 
-Which annual-report edits give an insurance analyst a concrete reason to follow up? Across four filings, the relevance ranking surfaced 10 such edits in its top ten, compared with 8 when ranked by edit size. Read the [one-page case study](CASE_STUDY.md), open the [comparison visual](results/ranking-comparison.png), or inspect the [reviewed ranking data](results/ranking_review.csv).
+Annual-report redlines can be long without being useful. This project tests a more practical question: can specific risk language surface the edits an insurance analyst should open first?
 
-The [execution plan](EXECUTION_PLAN.md) defines the business question, build steps, commands, hand-check criteria, and intended one-page portfolio deliverable. The [source provenance note](data/SOURCE_PROVENANCE.md) records the four filing identities, local inputs, hashes, retrieval steps, checks, and the remaining Allstate binary-file gap.
+![Comparison of edit-size ranking and specific-risk-language ranking](results/ranking-comparison.png)
 
-## Prepared data
+## Why this is useful
 
-The [filing manifest](data/filings.csv) pins Travelers and Allstate FY2023–FY2024 to their SEC accessions and links to the corresponding issuer PDFs. A full rebuild requires four locally prepared Item 1A reader files at the manifest paths under `data/raw/`. The repository includes the code, annotation inputs, and results without filing text. The source note gives the expected reader format, line ranges, and hashes. [Retrieval and extraction instructions](data/SOURCE_PROVENANCE.md)
+Sorting disclosure changes by word count rewards large rewrites, including routine cleanup and broad wording changes. Analysts care more about edits that identify a loss mechanism, technology, counterparty, market, or event that can be investigated. A better shortlist reduces reading time while preserving links to the original filings.
 
-The original run used issuer PDF copies for Travelers and issuer-PDF reader text for Allstate. The Allstate CDN denied binary downloads in the original environment.
+## What the project found
 
-## Rebuild
+Across Travelers' and Allstate's FY2023–FY2024 risk factors:
 
-With Python 3.10 or newer, validate the published summaries directly from a fresh clone:
+- **10 of 10** edits prioritized by specific risk language gave the reviewer a concrete reason to follow up;
+- **8 of 10** edits ranked only by redline size met the same standard; and
+- eight edits appeared in both top-ten lists.
+
+The relevance ranking promoted Travelers' emerging-claims language and Allstate's run-off reinsurance counterparty language. A large Allstate rewrite about disruptive events ranked highly by size but mostly removed COVID-specific detail and broadened existing language.
+
+This is a same-sample result, not a claim that the rule will generalize unchanged. Its value is the transparent workflow and the more decision-oriented review queue.
+
+## What I built
+
+The Python pipeline segments Item 1A into heading-led factors, aligns each insurer's factors across years, flags structural splits and moves for review, computes token-level changes, and ranks the same comparisons two ways. Every reviewed result retains both filing accessions, source URLs, line spans, before-and-after excerpts, and a separate exposure-evidence status.
+
+Key outputs:
+
+- [`results/ranking_review.csv`](results/ranking_review.csv) — the reviewed union of both top-ten lists;
+- [`data/filings.csv`](data/filings.csv) — the four pinned filing identities and source links;
+- `radar.py` — the full segmentation, alignment, diff, and ranking pipeline; and
+- `publish_results.py` — independent checks and visual generation from the reviewed queue.
+
+## Reproduce the published result
+
+The repository includes the reviewed summary data, so a fresh clone can validate the reported counts without redistributing filing text:
 
 ```powershell
 python -B publish_results.py
 ```
 
-After preparing the four local reader inputs, rerun the full analysis and export the reviewed results. The analysis itself uses the Python standard library and runs offline:
+A full rebuild requires four locally prepared Item 1A reader files at the paths in [`data/filings.csv`](data/filings.csv):
 
 ```powershell
 python -B radar.py
 python -B publish_results.py --queue outputs/review_queue.csv
 ```
 
-If the Windows Python alias is unavailable and Codex's bundled Node is on PATH, this was the exact local alternative:
+The analysis uses the Python standard library. Regenerating the PNG also requires Pillow and local Georgia and Segoe UI fonts.
 
-```powershell
-$riskPython = (Get-Command node).Source -replace 'node\\bin\\node.exe$','python\python.exe'
-& $riskPython -B radar.py
-```
+## Scope
 
-Use `radar.py --out-dir PATH` to place generated files in another directory. To regenerate the visual on Windows, install Pillow and run `python -B publish_results.py --fonts C:/Windows/Fonts`. Use a directory containing licensed local copies of Segoe UI and Georgia on other systems.
+The study covers four filings, two issuers, one year-over-year period, and one reviewer. The ranking vocabulary was developed on the same sample. It prioritizes disclosure edits for review; it does not measure legal materiality, predict losses, or prove that exposure changed.
 
-| File | Grain |
-|---|---|
-| `outputs/factors.csv` | One heading-led factor per filing, with reader text and normalized text |
-| `outputs/factor_matches.csv` | Baseline alignment, including unmatched children and original diff counts |
-| `outputs/review_queue.csv` and `outputs/raw_diff_ranking.csv` | The same changed comparisons after structural review, ranked two ways |
-| `outputs/audit_20.csv`, `outputs/boundary_audit.csv` and `outputs/error_review.csv` | Bounded relation review, sampled starts, and structural overrides |
-
-Queue rows retain both factor IDs, both accessions, SEC filing and reader URLs, both reader spans, exact quotes, review status, and exposure-evidence status. The reviewed highlights use compact excerpts. The other rows are candidates with full source spans and unassigned relevance labels.
-
-## Limits and source rights
-
-The study covers two issuers, one year-over-year comparison, and one reviewer. The ranking vocabulary was developed using these filings. Published summaries describe disclosure changes and reviewer judgments. Exposure evidence was outside the review. Filing text and PDFs are excluded from the repository. Source documents remain subject to the rights of their respective owners, and no third-party license is asserted.
+See [METHODS.md](METHODS.md) for source provenance, alignment details, audit results, and limitations.
